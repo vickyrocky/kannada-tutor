@@ -1,0 +1,26 @@
+name: Kannada lesson
+
+# Triggered by cron-job.org via the GitHub API (see README.md),
+# or manually from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "morning = new phrases, evening = quiz"
+        required: true
+        default: morning
+        type: choice
+        options: [morning, evening]
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        run: python3 send.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
