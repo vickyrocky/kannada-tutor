@@ -27,14 +27,14 @@ tongue curled back (retroflex) · `___` = fill in a place or name.
    Copy the **Chat ID** it prints.
 
 ### 2. Put the code on GitHub
-1. Create a new **private** repository on github.com (e.g. `kannada-bot`), no README.
+1. Create a new **private** repository on github.com named `kannada-tutor`, no README.
 2. In this folder:
    ```
    git init
    git add .
    git commit -m "Kannada phrase bot"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/kannada-bot.git
+   git remote add origin https://github.com/vickyrocky/kannada-tutor.git
    git push -u origin main
    ```
 3. Repo → **Settings → Secrets and variables → Actions → New repository secret**, add:
@@ -45,7 +45,7 @@ tongue curled back (retroflex) · `___` = fill in a place or name.
 
 ### 3. Create a GitHub token for cron-job.org
 1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-2. Repository access: **Only select repositories** → `kannada-bot`.
+2. Repository access: **Only select repositories** → `kannada-tutor`.
 3. Permissions → Repository permissions → **Actions: Read and write**.
 4. Expiration: up to 1 year (set a calendar reminder to renew it).
 5. Copy the token (`github_pat_...`).
@@ -56,7 +56,7 @@ Sign up at https://cron-job.org, then **Create cronjob** twice:
 | Field | Morning job | Evening job |
 |---|---|---|
 | Title | Kannada morning | Kannada evening |
-| URL | `https://api.github.com/repos/<your-username>/kannada-bot/actions/workflows/kannada.yml/dispatches` | same URL |
+| URL | `https://api.github.com/repos/vickyrocky/kannada-tutor/actions/workflows/kannada.yml/dispatches` | same URL |
 | Schedule | Every day, 09:00 | Every day, 20:30 |
 | Time zone | Asia/Kolkata | Asia/Kolkata |
 
