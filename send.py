@@ -27,6 +27,16 @@ IST = timezone(timedelta(hours=5, minutes=30))
 LEGEND = "ā ī ū ē ō = stretch the vowel · T D N L = curl tongue back"
 
 
+def load_dotenv():
+    """For local runs: read KEY=value lines from .env (never committed)."""
+    env_file = ROOT / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            key, sep, value = line.partition("=")
+            if sep and value.strip() and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), value.strip())
+
+
 def load():
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     phrases = json.loads((ROOT / "phrases.json").read_text(encoding="utf-8"))
@@ -107,7 +117,7 @@ def morning(tg, config, phrases, day):
     per_day = config["phrases_per_day"]
     todays = phrases_for_day(phrases, day, per_day)
     if day < 0:
-        print(f"Lessons start on {config['start_date']}. Nothing to send.")
+        tg.message(f"⏳ Lessons start on {config['start_date']}. See you then!")
         return
     if not todays:
         tg.message(
@@ -150,7 +160,7 @@ def make_quiz(p, all_phrases, rng, to_english):
 def evening(tg, config, phrases, day, today):
     per_day = config["phrases_per_day"]
     if day < 0:
-        print(f"Lessons start on {config['start_date']}. Nothing to send.")
+        tg.message(f"⏳ Lessons start on {config['start_date']}. See you then!")
         return
     rng = random.Random(today.isoformat())  # same date -> same quiz
 
@@ -185,6 +195,7 @@ def main():
     ap.add_argument("--date", help="pretend today is YYYY-MM-DD (for testing)")
     args = ap.parse_args()
 
+    load_dotenv()
     config, phrases = load()
     today = date.fromisoformat(args.date) if args.date else datetime.now(IST).date()
     day = (today - date.fromisoformat(config["start_date"])).days
