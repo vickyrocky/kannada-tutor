@@ -1,12 +1,13 @@
 # Kannada Daily Phrases Bot (free)
 
 Sends you **5 new spoken-Kannada phrases every morning** on Telegram, and an
-**evening quiz** (today's phrases + spaced review from 1, 3, 7 and 14 days ago).
+**evening quiz of 15 questions** (today's 5 + 10 from all earlier lessons). After you
+answer, Telegram shows the phrase's meaning, word by word.
 
-- `phrases.json` – 150 everyday phrases (30 days), each with English, Kannada script,
+- `phrases.json` – 450 everyday phrases (90 days), each with English, Kannada script,
   transliteration, word-by-word meaning and a usage tip
 - `send.py` – sends the morning lesson or evening quiz
-- `config.json` – start date, phrases per day, review schedule
+- `config.json` – start date, phrases per day, quiz size, review schedule
 - `.github/workflows/kannada.yml` – GitHub Action that runs `send.py`
 - cron-job.org triggers the Action at your chosen times (free, punctual)
 
@@ -77,7 +78,11 @@ Click **Test run** – a `204` response means success, and Telegram should ping 
 
 ## Changing things
 - **Start date:** edit `start_date` in `config.json` (Day 1 = that date), commit and push.
+- **Resume after a gap:** `resume` in `config.json` says which lesson day falls on which
+  date, e.g. `{"date": "2026-12-21", "lesson_day": 31}`. Before that date the last lesson stays current.
 - **More/fewer phrases per day:** change `phrases_per_day`.
+- **Quiz length:** change `quiz_size`. `review_days_ago` picks one phrase from each of those
+  days; the rest are the phrases that have gone longest without being asked.
 - **Preview locally:** `python send.py morning --dry-run --date 2026-11-25`
 - **More phrases:** append to `phrases.json` (same format). When all phrases are
   used, the bot tells you, and evening review continues.

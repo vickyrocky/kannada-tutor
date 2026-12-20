@@ -1,5 +1,7 @@
 {
   "start_date": "2026-11-19",
+  "resume": {"date": "2026-12-21", "lesson_day": 31},
   "phrases_per_day": 5,
-  "review_days_ago": [1, 3, 7, 14]
+  "quiz_size": 15,
+  "review_days_ago": [1, 3, 7]
 }
