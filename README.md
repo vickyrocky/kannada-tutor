@@ -3,6 +3,8 @@
 Sends you **5 new spoken-Kannada phrases every morning** on Telegram, and an
 **evening quiz of 15 questions** (today's 5 + 10 from all earlier lessons). After you
 answer, Telegram shows the phrase's meaning, word by word.
+Then it sends a speaking-practice prompt with those 15 phrases to paste into Claude or
+ChatGPT voice mode for a role-play.
 
 - `phrases.json` – 450 everyday phrases (90 days), each with English, Kannada script,
   transliteration, word-by-word meaning and a usage tip

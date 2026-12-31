@@ -238,7 +238,77 @@ def evening(tg, config, phrases, day, today):
     for n, i in enumerate(picks):
         q, opts, correct, expl = make_quiz(phrases[i], learned, rng, to_english=(n % 2 == 0))
         tg.quiz(q, opts, correct, expl)
+    tg.message(
+        "🎙 <b>Speaking practice</b>\n"
+        "Tap the box to copy it, paste it into Claude or ChatGPT, "
+        "then switch to voice mode and reply out loud.\n\n"
+        f"<pre>{escape(rehearsal_prompt([phrases[i] for i in picks], day), quote=False)}</pre>"
+    )
     tg.message("✅ Done for today! Try using one of these phrases with someone tomorrow.")
+
+
+# Role-play scene for the latest lesson's category: (situation, who the AI plays)
+SCENES = {
+    "Greetings": ("meeting a new neighbour in the lift", "the neighbour"),
+    "Introductions": ("getting to know a new colleague over tea", "the colleague"),
+    "Understanding": ("asking a local to explain words I don't understand", "the local"),
+    "Numbers & Money": ("buying things at a small shop and paying", "the shopkeeper"),
+    "Auto & Travel": ("taking an auto rickshaw across Bengaluru", "the auto driver"),
+    "Directions": ("being lost and asking for the way", "a passer-by"),
+    "Shopping": ("bargaining at a street market", "the vendor"),
+    "Food": ("ordering at a darshini (small cafe)", "the waiter"),
+    "Office": ("a normal day at the office", "my colleague"),
+    "Time": ("making plans to meet a friend", "my friend"),
+    "Health & Feelings": ("telling a friend I'm not feeling well", "my friend"),
+    "Social & Help": ("chatting with a friendly neighbour", "the neighbour"),
+    "Daily Routine": ("a neighbour asking about my daily routine", "the neighbour"),
+    "Family & People": ("talking about our families with a neighbour aunty", "the neighbour aunty"),
+    "Home & Neighbours": ("sorting out problems at home with the building caretaker", "the caretaker"),
+    "Phone & Deliveries": ("a delivery person calling me to find my flat", "the delivery person"),
+    "Market & Cooking": ("buying vegetables and talking about cooking", "the vegetable vendor"),
+    "Eating Out": ("eating at a busy Bengaluru restaurant", "the waiter"),
+    "Weather & Nature": ("small talk about the weather at the bus stop", "a stranger"),
+    "Colours & Descriptions": ("shopping for a shirt in a clothes shop", "the shop assistant"),
+    "Numbers & Dates": ("fixing a date and time for an appointment", "the receptionist"),
+    "Talking About the Past": ("telling a friend what I did last weekend", "my friend"),
+    "Plans & Future": ("planning a weekend trip with a friend", "my friend"),
+    "Can, Must & May": ("asking permission and rules at a new office", "the office manager"),
+    "Office Talk": ("a work meeting about a delayed task", "my manager"),
+    "Bus, Metro & Traffic": ("travelling by BMTC bus and metro", "the conductor"),
+    "Doctor & Health": ("visiting a doctor at a clinic", "the doctor"),
+    "Rent, Bank & Services": ("looking at a flat to rent", "the house owner"),
+    "Opinions & Feelings": ("sharing opinions about life in Bengaluru", "my friend"),
+    "Joining Sentences": ("explaining why I was late and what I'll do next", "my friend"),
+    "Festivals & Culture": ("visiting a friend's home during a festival", "my friend's mother"),
+    "Slang & Small Talk": ("hanging out with a close local friend", "my close friend"),
+    "Real Conversations": ("a long chat with a new Kannadiga friend", "the new friend"),
+}
+
+
+def rehearsal_prompt(items, day):
+    """Prompt to paste into an AI voice assistant to rehearse the quiz phrases."""
+    scene, role = SCENES.get(items[0]["category"], ("everyday chat in Bengaluru", "a friendly local"))
+    lines = "\n".join(
+        f"{n}. {p['english']} = {p['roman']} ({p['kannada']})" for n, p in enumerate(items, 1)
+    )
+    return (
+        f"You are my Kannada speaking partner. I'm learning spoken Bengaluru Kannada "
+        f"and I'm on lesson day {day + 1}.\n\n"
+        f"Role-play: {scene}. You play {role}, I play myself.\n\n"
+        "Rules:\n"
+        "- Speak simple, colloquial Bengaluru Kannada, slowly. "
+        "One short sentence at a time, then wait for my reply.\n"
+        "- Use the phrases below as much as you can, and steer the conversation "
+        "so I need to use them too.\n"
+        "- If I make a mistake or use English, say the correct Kannada sentence once, "
+        "briefly, then carry on.\n"
+        "- If I'm stuck, give me a short hint in English.\n"
+        "- After about 10 exchanges, stop the role-play. Say each English meaning below "
+        "one at a time and let me answer in Kannada. Correct me, and at the end tell me "
+        "which ones to practise again.\n\n"
+        f"Today's phrases:\n{lines}\n\n"
+        "Start the role-play now with your first line in Kannada."
+    )
 
 
 # ---------- Main ----------
